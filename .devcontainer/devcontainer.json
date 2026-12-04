@@ -1,0 +1,31 @@
+{
+  "name": "CT127",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv sync",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "workbench.experimental.modernUI": false,
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "files.exclude": {
+          ".devcontainer": true,
+          ".vscode": true,
+          ".venv": true,
+          ".git": true,
+          ".gitignore": true,
+          ".python-version": true,
+          "**/__pycache__": true,
+          "**/.ipynb_checkpoints": true
+        }
+      }
+    }
+  }
+}
